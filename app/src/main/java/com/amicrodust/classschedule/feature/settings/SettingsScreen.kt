@@ -18,13 +18,18 @@ import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -49,10 +54,20 @@ fun SettingsRoute(
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val debugMessage by viewModel.debugMessage.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val snackbarHostState = remember { SnackbarHostState() }
+    LaunchedEffect(debugMessage) {
+        debugMessage?.let { message ->
+            snackbarHostState.showSnackbar(context.getString(message))
+            viewModel.consumeDebugMessage()
+        }
+    }
     AppScaffold(
         selectedTab = MainTab.SETTINGS,
         onTabSelected = onTabSelected,
         title = stringResource(R.string.settings_title),
+        snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { padding ->
         SettingsContent(
             state = state,
@@ -62,6 +77,7 @@ fun SettingsRoute(
             onOpenSemesterSettings = onOpenSemesterSettings,
             onOpenPeriodSettings = onOpenPeriodSettings,
             onOpenImport = onOpenImport,
+            onSeedDemoData = viewModel::seedDemoData,
             modifier = Modifier.fillMaxSize().padding(padding),
         )
     }
@@ -77,6 +93,7 @@ fun SettingsContent(
     onOpenSemesterSettings: () -> Unit,
     onOpenPeriodSettings: () -> Unit,
     onOpenImport: () -> Unit,
+    onSeedDemoData: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val preferences = state.preferences
@@ -161,6 +178,14 @@ fun SettingsContent(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+        }
+        if (BuildConfig.DEBUG) {
+            SectionHeader(stringResource(R.string.settings_debug_section))
+            SettingsRow(
+                title = stringResource(R.string.settings_debug_seed_title),
+                subtitle = stringResource(R.string.settings_debug_seed_subtitle),
+                onClick = onSeedDemoData,
+            )
         }
         Spacer(Modifier.height(24.dp))
     }
