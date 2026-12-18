@@ -1,6 +1,7 @@
 # 质量验证记录
 
-验证日期：2026-12-18（Asia/Shanghai）。环境：Windows 11，JDK 21.0.13.1，Gradle Wrapper 9.9.4，
+验证日期：2026-12-18（Asia/Shanghai；Round 2 增补：Debug 示例数据入口、导入预览与主题测试、
+重启后提醒重排实测）。环境：Windows 11，JDK 21.0.13.1，Gradle Wrapper 9.9.4，
 Android Gradle Plugin 9.5.3，Kotlin 2.2.10，Compose BOM 2025.10.01；
 Android SDK Platform 36、Build-Tools 36.0.0；
 `ClassSchedule_API_36` 模拟器（Android 16 / API 36，x86_64 Google APIs，1080×2400，420 dpi）。
@@ -17,7 +18,7 @@ Android SDK Platform 36、Build-Tools 36.0.0；
 | `lintDebug` | 通过；0 errors、19 warnings（逐项评估见第 4 节） |
 | `testDebugUnitTest` | 通过；9 个测试类、75 个测试、0 failed / 0 skipped |
 | `assembleDebug` | 通过 |
-| `connectedDebugAndroidTest`（API 36 模拟器） | 通过；9 个测试、0 failed / 0 skipped |
+| `connectedDebugAndroidTest`（API 36 模拟器） | 通过；13 个测试、0 failed / 0 skipped |
 | `:app:assembleRelease`（本地临时验证密钥） | 通过；R8 与资源收缩开启 |
 
 单元测试覆盖（JVM）：
@@ -40,6 +41,9 @@ Android SDK Platform 36、Build-Tools 36.0.0；
   完成状态与提醒查询；事务异常回滚；schema v1 与显式迁移注册表。
 - `TimetableContentTest`（5）：课程卡片信息/事件标识/点击进入课程；空白格点击带节次星期回调；
   空状态按钮；周切换回调与首周禁用的上一周；周末开关。
+- `ImportContentTest`（2）：导入预览摘要、选择文件与确认导入回调；替换模式选项与破坏性说明。
+- `ThemeTest`（1）：浅色/深色主题切换时 `MaterialTheme.colorScheme.background` 明暗随之切换。
+- `DemoDataSeederTest`（1）：Debug 虚构示例数据仅写入空课表、可重复调用幂等、字段带示例标识。
 
 ## 2. API 36 模拟器手动走查
 
@@ -71,6 +75,12 @@ Android SDK Platform 36、Build-Tools 36.0.0；
 12. 16 KB 页大小检查：Debug 与 Release APK 中均包含 `libandroidx.graphics.path.so` 与
     `libdatastore_shared_counter.so`（arm64-v8a、armeabi-v7a、x86、x86_64 四个 ABI）。
     用 ELF 程序头检查所有 `PT_LOAD` 段的 `p_align` 均为 16384。
+13. 重启提醒重排：给示例事件设置「提前 15 分钟」提醒并允许通知权限，`SHOW_REMINDER` 闹钟为
+    2026-12-19 08:45:00 CST；`adb reboot` 开机后约 10 秒，`dumpsys alarm` 中再次出现同一触发时间的
+    `RTC_WAKEUP` 闹钟（`BOOT_COMPLETED` → `ReminderRescheduleReceiver` 重排成功）。
+14. Debug 示例数据：全新安装并完成向导后，设置页底部出现「调试（仅 Debug）」→「填充虚构示例数据」；
+    点击后 Snackbar 显示「已写入虚构示例数据」，周课表出现 高等数学（示例）/大学英语（示例）/数据结构（示例），
+    日程出现两条示例事件；再次点击不会重复写入。Release 构建的该入口由 `BuildConfig.DEBUG` 恒为 false 隐藏。
 
 截图见 [docs/screenshots](screenshots/)（`onboarding-light.png`、`timetable-light.png`、`settings-light.png`），
 均为虚构数据。
@@ -122,9 +132,9 @@ Android SDK Platform 36、Build-Tools 36.0.0；
 ## 6. 未验证 / 遗留风险
 
 - 未在实体 Android 16 设备、平板/折叠屏实物或厂商 ROM 上验证；仅有 API 36 模拟器结果。
-- 未实际重启模拟器验证 `BOOT_COMPLETED` 提醒重排（时间变更路径已实测，代码共用同一重排函数）。
 - 未在 GitHub Actions 上实际执行 `ci.yml` / `release.yml`；未配置真实签名密钥、未推送、未打标签、未创建 Release。
 - 未做大规模性能基准（100 门课程 / 500 时段的滚动与启动测量）。
-- 未建立完整的 Compose 端到端 UI 测试矩阵（现有 5 个 Compose 组件测试 + 手动走查；
-  课程/事件表单、导入预览确认的自动化主要依赖领域/导入单元测试与手动验证）。
-- 未实现 Todo M2 中「仅 Debug 可用的虚构示例数据」入口；Release 首次启动为空状态不受影响。
+- 未建立完整的 Compose 端到端 UI 测试矩阵（现有 5 个 Compose 测试类、13 个仪器测试 + 手动走查；
+  课程/事件表单、通知权限流程的自动化主要依赖领域/导入单元测试与手动验证）。
+- 未验证分屏与折叠屏实物；API 36 模拟器仅覆盖竖屏、横屏与 200% 字体。
+- 发布签名密钥、受保护 Environment、GitHub Release 需仓库所有者配置并授权后完成。
