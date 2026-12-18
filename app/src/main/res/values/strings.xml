@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">课程表</string>
+
+    <string-array name="weekdays">
+        <item>周一</item>
+        <item>周二</item>
+        <item>周三</item>
+        <item>周四</item>
+        <item>周五</item>
+        <item>周六</item>
+        <item>周日</item>
+    </string-array>
+
+    <!-- Actions and common labels -->
+    <string name="action_back">返回</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_confirm">确定</string>
+    <string name="action_save">保存</string>
+    <string name="action_delete">删除</string>
+    <string name="action_decrease">减少</string>
+    <string name="action_increase">增加</string>
+    <string name="action_keep_editing">继续编辑</string>
+    <string name="tab_timetable">课表</string>
+    <string name="tab_events">日程</string>
+    <string name="tab_settings">设置</string>
+    <string name="not_set">未设置</string>
+    <string name="save_failed">保存失败，请重试</string>
+
+    <!-- Date, time and week formatting -->
+    <string name="date_full">%1$d年%2$d月%3$d日 %4$s</string>
+    <string name="date_month_day">%1$d月%2$d日</string>
+    <string name="date_month_day_weekday">%1$d月%2$d日 %3$s</string>
+    <string name="date_range_short">%1$d月%2$d日–%3$d月%4$d日</string>
+    <string name="week_title">第 %1$d 周</string>
+    <string name="week_short">第 %1$d 周</string>
+    <string name="week_range">第%1$d–%2$d周</string>
+    <string name="week_range_single">第%1$d周</string>
+    <string name="session_summary">%1$s 第%2$d–%3$d节 · %4$s · %5$s</string>
+    <string name="period_range_short">第%1$d–%2$d节</string>
+    <string name="period_short">第 %1$d 节</string>
+    <string name="period_number">第 %1$d 节</string>
+    <string name="parity_all">全周</string>
+    <string name="parity_odd">单周</string>
+    <string name="parity_even">双周</string>
+    <string name="today_label">今天</string>
+    <string name="event_all_day">全天事件</string>
+    <string name="event_all_day_helper">全天事件不设置具体时间；如设置提醒，将在当天 09:00 提醒。</string>
+    <string name="reminder_none">不提醒</string>
+    <string name="reminder_at_time">准时提醒</string>
+    <string name="reminder_one_day_before">提前 1 天</string>
+    <string name="reminder_minutes_before">提前 %1$d 分钟</string>
+
+    <!-- Reminder channel and notification -->
+    <string name="reminder_channel_name">课程事件提醒</string>
+    <string name="reminder_channel_description">课程事件的可选本地提醒</string>
+    <string name="reminder_notification_default_title">课程事件提醒</string>
+    <string name="reminder_notification_body">%1$s · 打开查看详情</string>
+
+    <!-- Issue messages -->
+    <string name="issue_with_field">%1$s：%2$s</string>
+    <string name="issue_with_line">第 %1$d 行：%2$s</string>
+    <string name="issue_required">此项必填</string>
+    <string name="issue_too_long">内容过长（最多 %1$s 个字符）</string>
+    <string name="issue_day_invalid">星期需为 1–7（周一至周日）</string>
+    <string name="issue_period_out_of_range">节次需为 1–%1$s 之间的整数</string>
+    <string name="issue_period_order">结束节次不能早于开始节次</string>
+    <string name="issue_week_out_of_range">周次需为 1–%1$s 之间的整数</string>
+    <string name="issue_week_order">结束周不能早于开始周</string>
+    <string name="issue_parity_invalid">单双周只能填写：全、单、双</string>
+    <string name="issue_color_invalid">颜色格式无效，应为 #RRGGBB 或 #AARRGGBB</string>
+    <string name="issue_total_weeks_out_of_range">总周数需为 %1$s–%2$s</string>
+    <string name="issue_period_time_order">第 %1$s 节的结束时间必须晚于开始时间</string>
+    <string name="issue_period_overlap">第 %1$s 节与第 %2$s 节的时间重叠</string>
+    <string name="issue_period_count_invalid">每日节次数需为 %1$s–%2$s</string>
+    <string name="issue_period_in_use">该节次正被 %1$s 个课程时段使用，不能删除</string>
+    <string name="issue_first_day_not_monday">第一周开始日期必须是周一</string>
+    <string name="issue_event_title_required">事件标题不能为空</string>
+    <string name="issue_event_time_required">请填写开始和结束时间</string>
+    <string name="issue_event_end_before_start">结束时间必须晚于开始时间</string>
+    <string name="issue_event_reminder_invalid">提醒选项无效</string>
+    <string name="issue_event_course_missing">事件必须归属于一门课程</string>
+    <string name="issue_import_empty_file">文件为空</string>
+    <string name="issue_import_too_large">文件过大（上限 %1$s KB）</string>
+    <string name="issue_import_unsupported_format">不支持的文件格式，请选择 CSV、XLSX 或 ICS 文件</string>
+    <string name="issue_import_file_read_failed">读取文件失败，请重新选择文件</string>
+    <string name="issue_import_csv_decode_error">无法读取 CSV 文本：请确认文件为 UTF-8 编码且引号成对</string>
+    <string name="issue_import_missing_column">缺少必填列：%1$s</string>
+    <string name="issue_import_no_data_rows">文件中没有可导入的数据行</string>
+    <string name="issue_import_too_many_rows">数据行过多（最多 %1$s 行）</string>
+    <string name="issue_import_column_count">列数与表头不一致（应为 %1$s 列，实际 %2$s 列）</string>
+    <string name="issue_import_xlsx_invalid">无法解析 XLSX 文件，请确认文件未损坏</string>
+    <string name="issue_import_xlsx_too_large">XLSX 内容过大或结构异常，已停止解析</string>
+    <string name="issue_import_xlsx_no_sheet">XLSX 中没有可读取的工作表</string>
+    <string name="issue_import_ics_invalid">无法解析 ICS 文件，请确认文件未损坏</string>
+    <string name="issue_import_ics_unsupported">暂不支持 ICS 特性：%1$s</string>
+    <string name="issue_import_ics_all_day">不支持全天 ICS 事件，请改为带具体起止时间的事件</string>
+    <string name="issue_import_ics_no_time">ICS 事件缺少有效的 DTSTART/DTEND 时间</string>
+    <string name="issue_import_ics_time_mapping_failed">无法把 ICS 时间（%1$s）映射到当前节次，请检查节次设置</string>
+    <string name="issue_import_ics_week_outside">事件的周次不在当前学期范围（1–%1$s 周）内</string>
+    <string name="issue_import_ics_invalid_date">无法解析 ICS 日期或重复规则</string>
+    <string name="issue_import_ics_missing_summary">ICS 事件缺少 SUMMARY（课程名称）</string>
+    <string name="issue_import_ics_interval_unsupported">暂不支持每隔 %1$s 周的重复规则（仅支持每周或隔周）</string>
+    <string name="issue_import_duplicate_row">与第 %1$s 行重复，已跳过</string>
+    <string name="issue_import_week_clamped">已按学期总周数（%1$s 周）截断</string>
+    <string name="issue_import_color_ignored">颜色格式无效，已忽略</string>
+    <string name="issues_more">另有 %1$d 条未显示</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_heading">欢迎使用课程表</string>
+    <string name="onboarding_description">先设置学期与作息，之后的课程、事件都只保存在这台设备上。</string>
+    <string name="onboarding_privacy_note">所有数据只保存在本机；应用不申请网络权限，不启用云备份与设备迁移。</string>
+    <string name="onboarding_submit">开始使用</string>
+    <string name="onboarding_submit_failed">创建学期失败，请重试。</string>
+    <string name="default_semester_name">我的学期</string>
+    <string name="semester_name_label">学期名称</string>
+    <string name="semester_name_helper">例如「2026 秋季学期」</string>
+    <string name="first_week_monday_label">第一周周一</string>
+    <string name="first_week_monday_helper">选择任意日期会自动取所在周的周一；可在设置中随时调整。</string>
+    <string name="total_weeks_label">总周数</string>
+    <string name="total_weeks_helper">1–30 周</string>
+    <string name="periods_per_day_label">每日节次数</string>
+    <string name="periods_per_day_helper">可设置 1–12 节，稍后可在设置中修改时间</string>
+    <string name="period_times_title">节次时间</string>
+    <string name="show_weekend_label">显示周末</string>
+
+    <!-- Timetable -->
+    <string name="timetable_title">课程表</string>
+    <string name="timetable_empty_title">还没有课程</string>
+    <string name="timetable_empty_description">手动添加课程，或从 CSV、XLSX、ICS 文件导入课表。</string>
+    <string name="previous_week">上一周</string>
+    <string name="next_week">下一周</string>
+    <string name="back_to_current_week">回到本周</string>
+    <string name="outside_semester_banner">今天不在学期范围内；可用左右箭头查看其他周。</string>
+    <string name="no_courses_this_week">本周暂无课程</string>
+    <string name="add_course">添加课程</string>
+    <string name="add_course_in_slot">在%1$s第%2$d节添加课程</string>
+    <string name="import_schedule">导入课表</string>
+    <string name="course_card_has_event">这门课程当天有未完成的事件</string>
+
+    <!-- Course detail and editing -->
+    <string name="course_detail_title">课程详情</string>
+    <string name="edit_course">编辑课程</string>
+    <string name="edit_course_title">编辑课程</string>
+    <string name="add_course_title">新增课程</string>
+    <string name="duplicate_course">复制课程</string>
+    <string name="course_copy_suffix">（副本）</string>
+    <string name="course_not_found">课程不存在或已删除</string>
+    <string name="course_name_helper">必填，最多 60 个字符</string>
+    <string name="delete_course_title">删除课程？</string>
+    <string name="delete_course_message">将删除「%1$s」及其 %2$d 个上课时段和 %3$d 个关联事件。此操作不可撤销。</string>
+    <string name="sessions_section_title">上课时段（%1$d）</string>
+    <string name="sessions_section_edit_title">上课时段</string>
+    <string name="no_sessions_for_course">这门课程还没有上课时段</string>
+    <string name="events_section_title">课程事件（%1$d）</string>
+    <string name="add_event">添加事件</string>
+    <string name="no_events_for_course">还没有事件。可以为这门课添加作业、考试等日程。</string>
+    <string name="field_course_name">课程名称</string>
+    <string name="field_teacher">教师</string>
+    <string name="field_classroom">教室</string>
+    <string name="field_note">备注</string>
+    <string name="field_color">颜色</string>
+    <string name="field_day">星期</string>
+    <string name="field_start_period">开始节次</string>
+    <string name="field_end_period">结束节次</string>
+    <string name="field_start_week">开始周</string>
+    <string name="field_end_week">结束周</string>
+    <string name="field_parity">单双周</string>
+    <string name="session_number">时段 %1$d</string>
+    <string name="add_session">添加时段</string>
+    <string name="remove_session">删除时段</string>
+    <string name="color_default_description">默认颜色（自动分配）</string>
+    <string name="color_number">颜色 %1$d</string>
+    <string name="conflict_dialog_title">存在时间冲突</string>
+    <string name="conflict_dialog_message">发现 %1$d 处时间冲突。继续保存后，重叠的课程会同时保留。</string>
+    <string name="conflict_line">%1$s 第%2$d–%3$d节 · %4$s：%5$s ↔ %6$s</string>
+    <string name="more_conflicts">另有 %1$d 处未显示</string>
+    <string name="save_anyway">仍然保存</string>
+    <string name="back_to_edit">返回修改</string>
+    <string name="discard_changes_title">放弃未保存的修改？</string>
+    <string name="discard_changes_message">当前修改尚未保存，确定要离开吗？</string>
+    <string name="discard_changes_confirm">放弃修改</string>
+
+    <!-- Events -->
+    <string name="events_title">日程</string>
+    <string name="today_courses_title">今日课程</string>
+    <string name="today_courses_empty">今天没有课程</string>
+    <string name="today_events_title">今日事件</string>
+    <string name="today_events_empty">今天没有待办事件</string>
+    <string name="upcoming_events_title">即将到来</string>
+    <string name="upcoming_events_empty">没有即将到来的事件</string>
+    <string name="overdue_events_title">已过期（未完成）</string>
+    <string name="completed_events_title">已完成</string>
+    <string name="completed_events_empty">还没有已完成的事件</string>
+    <string name="events_no_courses_guide">先在「课表」中添加课程，就可以为课程添加事件了。</string>
+    <string name="go_to_timetable">前往课表</string>
+    <string name="delete_event">删除事件</string>
+    <string name="delete_event_title">删除事件？</string>
+    <string name="delete_event_message">将删除「%1$s」。此操作不可撤销。</string>
+    <string name="add_event_title">新增事件</string>
+    <string name="edit_event_title">编辑事件</string>
+    <string name="event_course_label">所属课程</string>
+    <string name="event_title_helper">必填，最多 80 个字符</string>
+    <string name="field_event_title">事件标题</string>
+    <string name="field_date">日期</string>
+    <string name="field_reminder">提醒</string>
+    <string name="event_not_found">事件不存在或已删除</string>
+    <string name="event_start_time">开始时间</string>
+    <string name="event_end_time">结束时间</string>
+    <string name="event_done_label">标记为已完成</string>
+    <string name="event_pick_start_time">选择开始时间</string>
+    <string name="event_pick_end_time">选择结束时间</string>
+    <string name="untitled_event">未命名事件</string>
+
+    <!-- Imports -->
+    <string name="import_title">导入课表</string>
+    <string name="import_intro_title">导入课表</string>
+    <string name="import_intro_description">支持 CSV、XLSX、ICS。文件只在设备本地解析，不会上传；确认预览后才会写入课表。</string>
+    <string name="import_choose_file">选择文件</string>
+    <string name="import_busy">正在解析文件…</string>
+    <string name="import_read_failure_title">文件读取失败</string>
+    <string name="import_templates_title">模板与示例</string>
+    <string name="import_templates_description">模板只包含虚构示例数据，导出后可以按实际课表修改。</string>
+    <string name="import_template_csv">CSV 模板</string>
+    <string name="import_template_xlsx">XLSX 模板</string>
+    <string name="import_template_ics">ICS 模板</string>
+    <string name="import_template_saved">模板已保存</string>
+    <string name="import_template_failed">导出模板失败，请重试</string>
+    <string name="import_help_title">格式说明</string>
+    <string name="import_help_csv_xlsx">CSV / XLSX：首个非空行为表头。必填列：课程名称、星期(1–7)、开始节次、结束节次、开始周、结束周、单双周(全/单/双)；可选列：教师、教室、备注、颜色(#RRGGBB)。一门课的多个时段用多行表示。最多 2000 行。</string>
+    <string name="import_help_ics">ICS：读取 VEVENT，支持 FREQ=WEEKLY、INTERVAL 为 1 或 2、BYDAY、COUNT / UNTIL；起止时间会映射到最接近的节次。不支持全天、EXDATE、RDATE、RECURRENCE-ID 以及其他重复频率。文件上限 512 KB。</string>
+    <string name="import_parse_summary_title">已读取：%1$s</string>
+    <string name="import_parse_summary_detail">%1$s · %2$d 门课程 · %3$d 个时段 · %4$d 行数据</string>
+    <string name="import_errors_title">错误（%1$d）—— 请先修正文件</string>
+    <string name="import_warnings_title">提示（%1$d）</string>
+    <string name="import_duplicates_with_existing">与现有课表重复的时段有 %1$d 个，合并导入时会自动跳过。</string>
+    <string name="import_internal_conflicts_title">文件内冲突（%1$d）</string>
+    <string name="import_existing_conflicts_title">与现有课表冲突（%1$d）</string>
+    <string name="import_preview_courses">课程预览（%1$d 门）</string>
+    <string name="import_preview_more">另有 %1$d 门课程未显示</string>
+    <string name="import_preview_more_sessions">另有 %1$d 个时段未显示</string>
+    <string name="import_mode_merge">合并到现有课表</string>
+    <string name="import_mode_merge_description">保留现有课程；同名课程追加时段，完全相同的时段会跳过。</string>
+    <string name="import_mode_replace">清空并替换现有课表</string>
+    <string name="import_mode_replace_description">将删除现有 %1$d 门课程、%2$d 个时段和 %3$d 个事件，再写入导入内容。</string>
+    <string name="import_apply_merge">合并导入</string>
+    <string name="import_apply_replace">替换现有课表</string>
+    <string name="import_fix_errors_hint">请修正文件中的错误后重新选择文件；当前内容还不能导入。</string>
+    <string name="import_apply_failed_title">导入失败</string>
+    <string name="import_apply_failed_message">导入未完成，现有数据没有改变。请重试或重新选择文件。</string>
+    <string name="import_replace_confirm_title">清空并替换现有课表？</string>
+    <string name="import_replace_confirm_action">确认替换</string>
+    <string name="import_replace_confirm_message">将删除现有 %1$d 门课程、%2$d 个时段和 %3$d 个事件，然后写入导入内容。此操作不可撤销。</string>
+    <string name="import_replace_with_conflicts">导入内容另有 %1$d 处内部冲突，确认后会一并写入。</string>
+    <string name="import_conflict_confirm_title">存在时间冲突</string>
+    <string name="import_conflict_confirm_action">仍然导入</string>
+    <string name="back_to_check">返回检查</string>
+    <string name="import_conflict_confirm_message">导入内容存在 %1$d 处时间冲突。</string>
+    <string name="import_conflict_confirm_detail">冲突课程会同时保留，可以在课表中分别查看。</string>
+    <string name="import_result_title">导入完成</string>
+    <string name="import_result_merged">已合并导入：%1$d 门课程、%2$d 个时段。</string>
+    <string name="import_result_replaced">已替换课表：%1$d 门课程、%2$d 个时段。</string>
+    <string name="import_result_skipped">跳过 %1$d 个重复时段。</string>
+    <string name="import_result_view_timetable">查看课表</string>
+
+    <!-- Settings -->
+    <string name="settings_title">设置</string>
+    <string name="settings_appearance">外观</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="settings_dynamic_color">动态取色</string>
+    <string name="settings_dynamic_color_description">使用系统壁纸的配色（Android 12 及以上）</string>
+    <string name="settings_dynamic_color_unsupported">此设备不支持动态取色（需要 Android 12 及以上）</string>
+    <string name="settings_semester_section">学期与节次</string>
+    <string name="semester_settings_title">学期设置</string>
+    <string name="period_settings_title">节次时间</string>
+    <string name="semester_settings_summary">%1$s · 第一周周一 %2$s · 共 %3$d 周</string>
+    <string name="period_settings_summary">每日 %1$d 节 · 第 1 节 %2$s–%3$s</string>
+    <string name="settings_timetable_section">课表</string>
+    <string name="settings_show_weekend_description">在周课表中显示周六、周日</string>
+    <string name="settings_import_summary">CSV、XLSX、ICS · 模板导出</string>
+    <string name="settings_privacy_section">隐私与关于</string>
+    <string name="settings_privacy_text">完全离线：数据只保存在本机；未申请网络权限，不收集遥测，不启用云备份和设备迁移。</string>
+    <string name="settings_version">版本 %1$s</string>
+
+    <!-- Semester settings -->
+    <string name="semester_weeks_warning">减少总周数前，请确认没有课程时段超出新的范围；已有数据不会被静默删除。</string>
+    <string name="semester_blocking_sessions">有 %1$d 个课程时段的周次超出新的总周数，未保存。请先调整这些课程或保留原总周数。</string>
+
+    <!-- Period settings -->
+    <string name="period_settings_help">调整每日节次的时间。只能删除最后一节，且正在被课程使用的节次不能删除。</string>
+    <string name="period_start_time">开始 %1$s</string>
+    <string name="period_end_time">结束 %1$s</string>
+    <string name="pick_start_time">选择第 %1$d 节的开始时间</string>
+    <string name="pick_end_time">选择第 %1$d 节的结束时间</string>
+    <string name="period_delete_n">删除第 %1$d 节</string>
+    <string name="period_in_use_locked">第 %1$d 节正在被使用，不能删除</string>
+    <string name="period_max_reached">已达到每日最多 12 节</string>
+    <string name="period_min_required">至少保留 1 节</string>
+    <string name="period_time_out_of_range">最后一节之后已无法再添加 45 分钟的节次，请先调整时间</string>
+    <string name="add_period">添加节次</string>
+</resources>
