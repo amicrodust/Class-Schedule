@@ -1,0 +1,45 @@
+# Gradle
+.gradle/
+build/
+app/build/
+**/build/
+
+# Local Android SDK configuration
+local.properties
+
+# IDE
+.idea/
+*.iml
+.kotlin/
+
+# Signing and secrets — never commit
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+.env
+.env.*
+secrets.*
+credentials.*
+token*.json
+
+# Build and test outputs
+captures/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.log
+*.hprof
+lint-results*.html
+lint-results*.xml
+lint-results*.txt
+
+# Local AI collaboration material (also excluded via .git/info/exclude)
+AGENTS.md
