@@ -300,4 +300,11 @@
     <string name="period_min_required">至少保留 1 节</string>
     <string name="period_time_out_of_range">最后一节之后已无法再添加 45 分钟的节次，请先调整时间</string>
     <string name="add_period">添加节次</string>
+
+    <!-- Debug-only helper (guarded by BuildConfig.DEBUG) -->
+    <string name="settings_debug_section">调试（仅 Debug）</string>
+    <string name="settings_debug_seed_title">填充虚构示例数据</string>
+    <string name="settings_debug_seed_subtitle">仅在课表为空时写入；Release 不显示此入口</string>
+    <string name="settings_debug_seed_done">已写入虚构示例数据</string>
+    <string name="settings_debug_seed_failed">课表不为空或每日节次不足，未写入示例数据</string>
 </resources>

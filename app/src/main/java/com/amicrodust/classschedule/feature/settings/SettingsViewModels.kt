@@ -2,6 +2,7 @@ package com.amicrodust.classschedule.feature.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.amicrodust.classschedule.BuildConfig
 import com.amicrodust.classschedule.R
 import com.amicrodust.classschedule.core.data.ClassScheduleRepository
 import com.amicrodust.classschedule.core.model.AppPreferences
@@ -25,6 +26,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.Clock
 import java.time.LocalDate
 import javax.inject.Inject
 
@@ -39,6 +41,7 @@ data class SettingsUiState(
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val repository: ClassScheduleRepository,
+    private val clock: Clock,
 ) : ViewModel() {
     val uiState: StateFlow<SettingsUiState> = combine(
         repository.preferences,
@@ -65,6 +68,28 @@ class SettingsViewModel @Inject constructor(
 
     fun setShowWeekend(enabled: Boolean) {
         viewModelScope.launch { repository.setShowWeekend(enabled) }
+    }
+
+    private val _debugMessage = MutableStateFlow<Int?>(null)
+    val debugMessage: StateFlow<Int?> = _debugMessage.asStateFlow()
+
+    /** Debug-only fictional example data; guarded here as well as in the debug-only UI entry. */
+    fun seedDemoData() {
+        if (!BuildConfig.DEBUG) return
+        viewModelScope.launch {
+            val semester = repository.getSemester()
+            val seeded = semester != null &&
+                runCatching { DemoDataSeeder.seed(repository, semester, clock) }.getOrDefault(false)
+            _debugMessage.value = if (seeded) {
+                R.string.settings_debug_seed_done
+            } else {
+                R.string.settings_debug_seed_failed
+            }
+        }
+    }
+
+    fun consumeDebugMessage() {
+        _debugMessage.value = null
     }
 }
 
