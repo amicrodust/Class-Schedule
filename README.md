@@ -91,12 +91,15 @@ ui              通用组件、日期格式、问题文案映射
 - [.github/workflows/ci.yml](.github/workflows/ci.yml)：`main` push / PR 执行 `lintDebug testDebugUnitTest assembleDebug`，上传 Lint 与测试报告。
 - [.github/workflows/release.yml](.github/workflows/release.yml)：由附注标签 `vX.Y.Z`（或手动指定已存在标签）触发，
   必须通过受保护 `release` Environment 的人工批准；校验签名、生成 `SHA256SUMS.txt` 并创建 GitHub Release。
-- 仓库所有者需在 GitHub 配置 `release` Environment 的 Required reviewers，并添加以下 Secrets：
+- GitHub 上已配置 `release` Environment：required reviewer `amicrodust`，以及四个 Environment Secrets：
   `RELEASE_KEYSTORE_BASE64`、`RELEASE_KEYSTORE_PASSWORD`、`RELEASE_KEY_ALIAS`、`RELEASE_KEY_PASSWORD`。
   签名密钥文件只保存在仓库外，禁止提交。
-- 发布前准备：更新版本号与 [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md)（或对应 tag 的说明文件），
-  创建附注标签并推送标签；工作流会附上 APK、`SHA256SUMS.txt` 与中文发布说明。
-- 本次交付未执行 `git push`、标签创建或 GitHub Release 创建（需仓库所有者授权并配置密钥）。
+- 已发布 [课程表 v1.0.0](https://github.com/amicrodust/Class-Schedule/releases/tag/v1.0.0)：
+  附注标签 `v1.0.0` → `main` 提交 `dbaa3c4`；APK 与 `SHA256SUMS.txt` 已上传，
+  APK SHA-256 为 `f845f2dafbdc9eafe44efb754cba71fdc82855053aee39cc14acf736ec9d9290`。
+  PR CI、main CI 与人工批准后的 Release 工作流均已在 GitHub Actions 成功运行。
+- 仓库原先为 Private；经所有者在本轮明确授权（“如果仓库没有敏感内容，可以转为公开仓库”）并完成全历史扫描后，
+  仓库转为 Public。这一可见性变更覆盖了最初的 Private 约束，特此记录。
 
 ## 已知限制
 

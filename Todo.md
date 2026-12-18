@@ -5,7 +5,7 @@
 ## 0. 状态与首版目标
 
 - 状态标记：`[ ]` 未开始，`[~]` 进行中，`[x]` 已完成，`[!]` 阻塞，`[?]` 待确认。
-- 当前阶段：v1.0.0 实现与本地验证已完成；等待仓库所有者配置 Secrets、推送标签并发布（未推送、未打标签、未创建 Release）。
+- 当前阶段：v1.0.0 已发布（GitHub Release v1.0.0）；CI、Release 工作流与发布后 API 36 全新安装验证通过。
 - 首版目标：`v1.0.0`，本地离线可用，支持课表导入与手动修改、课程事件、Android 16 适配与美观的界面。
 - 默认原则：本地优先、离线优先、隐私优先、简体中文界面、Material 3。
 
@@ -83,7 +83,7 @@
 ### M0 项目启动、环境与仓库基线
 
 - [x] 收集并记录 Q1–Q7 的答案，形成 `v1.0` 范围冻结清单。
-- [~] 确认 GitHub 仓库保持 Private、默认分支为 `main`，配置本地仓库的 `origin` 远端。
+- [x] 默认分支 `main` 与 `origin` 正常；原「保持 Private」约束经用户在本轮明确授权后转为 Public（转公开前已扫描全历史无敏感内容；授权原话见第 10 节）。
 - [x] 初始化 Git；创建 `.gitignore`，覆盖 Android/Gradle/IDE 产物、本地配置、签名与密钥、环境文件、日志与截图缓存；配置本地排除规则，防止内部资料入库。
 - [x] 安装 Android 16（API 36）SDK Platform、对应 Build-Tools 与 API 36 模拟器镜像；不得用 API 37 平台替代目标 36。
 - [x] 准备 API 36 模拟器或 Android 16 真机用于开发与验收。
@@ -194,13 +194,13 @@
 
 - [x] 建立 GitHub Actions CI：PR/push 执行测试、Lint 与 Debug 构建；最小权限；合理缓存；日志不泄露秘密。
 - [x] 按 Q6 建立 Release 流程：由版本标签或人工触发；发布 Job 仅在受保护 Environment 与人工批准后运行，权限最小化。
-- [~] 签名准备：在仓库外生成并备份 keystore；通过环境变量或 GitHub Secrets 注入；`keystore.properties`、keystore 与密码绝不入库；使用 `apksigner verify` 验证。
+- [x] 签名准备：在仓库外生成并备份发布 keystore；通过 `release` Environment Secrets 注入；keystore 与密码不入库；对下载的 Release APK 使用 `apksigner verify` 验证（v2/v3，1 个签名者）。
 - [x] Release 配置：正式签名、R8/资源压缩与 keep 规则、版本号递增、无 debug 后缀、无调试日志。
 - [x] 完善 README：功能介绍、脱敏截图、环境要求、构建步骤、导入模板说明、隐私声明与已知限制；不包含本地路径或敏感信息。
-- [~] 发布前安全扫描：确认仓库仍为 Private；检查 `git ls-files`、提交历史、CI 日志与 APK 内容，无凭据、密钥、本地配置、真实个人数据、内部资料或构建缓存。
-- [ ] 发布：更新 versionCode/versionName 与 Release Notes；构建并验证签名 APK；创建附注标签 `v1.0.0`；在 GitHub Releases 上传 APK 与 SHA-256；确认附件仅为预期文件。
-- [ ] 发布后验证：从 Release 下载 APK，校验 SHA-256，执行全新安装与升级安装并完成核心冒烟测试；记录已知问题并更新 Todo。
-- 验收：GitHub Release `v1.0.0` 包含可安装的签名 APK 与 SHA-256；全新安装通过；仓库安全且保持 Private。
+- [x] 发布前安全扫描：检查 `git ls-files`、全部提交历史与文本 blob，无凭据、密钥、本地配置、真实个人数据、内部资料或构建缓存；经用户明确授权并由 Private 转为 Public（公开前已完成扫描）。
+- [x] 发布：versionCode 1 / versionName 1.0.0；构建并验证签名 APK；创建附注标签 `v1.0.0`；在 GitHub Releases 上传 APK 与 SHA-256；附件仅为 `class-schedule-v1.0.0.apk` 与 `SHA256SUMS.txt`。
+- [x] 发布后验证：从 Release 下载 APK 与 `SHA256SUMS.txt`，校验 SHA-256；API 36 模拟器全新安装、向导、设置（无 Debug 入口）、新增课程与周课表显示通过。首版无旧版本，未做升级安装。
+- 验收：GitHub Release `v1.0.0` 包含可安装的签名 APK 与 SHA-256；全新安装通过；仓库安全（经用户明确授权由 Private 转为 Public，公开前已扫描无敏感内容）。
 
 ## 5. v1.0 发布验收清单
 
@@ -209,7 +209,7 @@
 - [x] R-03 课程事件：可为指定课程管理事件、完成状态与可选提醒，课程详情与日程页联动正确。
 - [x] R-04 Android 16：`compileSdk`/`targetSdk` 为 36，API 36 设备/模拟器验证通过。
 - [~] R-05 界面：Material 3、浅色/深色、响应式、字体放大与基本无障碍达标。
-- [~] R-06 流程与发行：`main` 可构建，CI 通过，标签与 GitHub Release 完整。
+- [x] R-06 流程与发行：`main` 可构建，PR CI 与 main CI 通过，附注标签 `v1.0.0` 与 GitHub Release 完整。
 - [x] R-07 安全隐私：无敏感信息入库，默认离线，无网络与广泛存储权限。
 - [x] 已知问题清单已记录，无未说明的 P0/P1 缺陷。
 
@@ -251,11 +251,22 @@
 
 - [x] Q1–Q7 已确认并记录在 `docs/SCOPE.md`；实现范围按该冻结清单执行。
 - [x] 已在本机 Android 16（API 36）模拟器完成主要流程走查：首次启动、课程新增、事件与提醒（拒绝/允许通知权限、非精确提醒实际投递、时区时间变更重排、完成事件取消提醒）、深色主题持久化、周末显示、CSV/SAF 导入预览与合并、200% 字体与横屏。
-- [x] `lintDebug`（0 error / 19 warning，逐项评估见 `docs/QUALITY.md`）、`testDebugUnitTest`（74 tests）、`assembleDebug`、`connectedDebugAndroidTest`（9 tests，API 36 模拟器）均通过。
-- [x] Release 配置启用 R8/资源收缩；用仓库外一次性验证密钥在本地签名并通过 `apksigner verify`（v2/v3）；真实发布密钥未生成、未配置。
+- [x] `lintDebug`（0 error / 19 warning，逐项评估见 `docs/QUALITY.md`）、`testDebugUnitTest`（75 tests）、`assembleDebug`、`connectedDebugAndroidTest`（13 tests，API 36 模拟器）均通过。
+- [x] Release 配置启用 R8/资源收缩；仓库外正式发布密钥 + `release` Environment Secrets 签名，Release APK 通过 `apksigner verify`（v2/v3）；GitHub Actions CI 与 Release 均成功运行。
 - [x] 16 KB 页大小对齐已检查：Debug 与 Release APK 内两个 native 库、四个 ABI 的 `PT_LOAD p_align` 全部为 16384。
 - [x] README、导入格式说明、质量验证记录、v1.0.0 中文 Release 说明模板、脱敏演示截图、CI 与 Release 工作流已写入仓库。
-- [ ] 尚未完成（需所有者操作/确认）：确认 GitHub 仓库 Private 状态；在 GitHub 配置 `release` Environment 必审与 Secrets；首次实际运行 CI；推送分支/合并；创建附注标签 `v1.0.0` 并发布 Release；发布后从 Release 下载安装验证。
-- [ ] 已知缺口（不阻塞本地构建）：性能基准；完整 Compose 端到端 UI 自动化矩阵（已有 5 个 Compose 测试类，事件/课程表单与通知权限流程仍以手动走查为主）；实体 Android 16 设备、折叠屏实物与分屏验证。
+- [x] GitHub 远程交付已完成：转为 Public（用户明确授权）→ 配置 `release` Environment required reviewer 与 4 个 Secrets → 推送分支/PR #1/rebase merge → 附注标签 `v1.0.0` → 人工批准 → Release 与发布后验证。
+- [ ] 已知缺口（不阻塞 v1.0.0 发布）：性能基准；完整 Compose 端到端 UI 自动化矩阵（已有 5 个 Compose 测试类，事件/课程表单与通知权限流程仍以手动走查为主）；实体 Android 16 设备、折叠屏实物与分屏验证。
 
 - [x] 补强：Debug 专用虚构示例数据入口（Settings，BuildConfig.DEBUG 守卫）、导入预览与主题切换 Compose 测试、API 36 重启后提醒重排实测（开机后 `SHOW_REMINDER` 闹钟按原定时间恢复）。
+
+## 10. v1.0.0 正式发布记录（2026-12-18）
+
+- 仓库可见性：由 Private 转为 Public，依据用户本轮明确授权：「如果仓库没有敏感内容，可以转为公开仓库」。转公开前已检查 `git ls-files`、全部提交历史与文本 blob：无 AGENTS.md、无凭据/密钥、无本机绝对路径或真实个人数据，截图仅含虚构数据。原 AGENTS 的 Private 要求由用户当前明确指令覆盖。
+- 代码交付：`feat/v1-implementation` → PR #1（https://github.com/amicrodust/Class-Schedule/pull/1）→ rebase merge 到 `main`；合并提交（也是标签指向）`dbaa3c44122a92366d0fcd81877c0b2b070ddf778ef5cb4760833ac9fa3c8f69`。
+- GitHub Actions：PR CI run 50235792534 success；main push CI run 50238930607 success；Release run 50240820120 success。
+- 发布环境：`release` Environment 配置 required reviewer `amicrodust`（prevent_self_review=false）与 4 个 Environment Secrets；标签 v1.0.0 触发后停在 pending deployment，经人工批准后执行，使用仓库外 PKCS12 发布密钥签名（证书 SHA-256 `5171336cea2727a47be5d8001fe8891c833c4393b56c08449830a2aba9805b73`）。密钥与密码仅存于仓库外本机目录，未入库。
+- 附注标签 `v1.0.0`（tag object `baa06402008e3c68fabf6af585d884ebb960a16a91a66538745b4e2792b63c79`）；GitHub Release：https://github.com/amicrodust/Class-Schedule/releases/tag/v1.0.0
+- Release 附件：`class-schedule-v1.0.0.apk`（2,260,209 bytes；SHA-256 `f845f2dafbdc9eafe44efb754cba71fdc82855053aee39cc14acf736ec9d9290`）与 `SHA256SUMS.txt`；Release 正文含中文变更摘要、安装说明、已知问题与追加的 SHA-256。
+- 发布后验证：从 Release 下载两个附件 → `sha256sum -c` OK → `adb install -r` 到 API 36 模拟器 → 首次启动显示欢迎向导 → 设置显示「版本 1.0.0」且无 Debug 示例数据入口 → 新增课程 `Release` 保存成功并出现在周课表 → `dumpsys package` 为 versionName 1.0.0 / versionCode 1、无 `INTERNET`；`apksigner` 对下载 APK 验签 v2/v3 通过且证书指纹与发布 keystore 一致。
+- 仍待后续处理（不阻塞本次发布）：性能基准、完整 Compose 端到端 UI 自动化矩阵、实体设备/折叠屏/分屏验证、覆盖升级验证（首版无旧版本可升级）。

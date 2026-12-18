@@ -85,17 +85,30 @@ Android SDK Platform 36、Build-Tools 36.0.0；
 截图见 [docs/screenshots](screenshots/)（`onboarding-light.png`、`timetable-light.png`、`settings-light.png`），
 均为虚构数据。
 
-## 3. 签名与发布构建
+## 3. 签名与发布（已实际完成）
 
 - 无环境变量执行 `./gradlew :app:assembleRelease` 生成的是 **unsigned** APK，不会被误当作发布包；
   Release 构建不启用 debug 签名。
-- 本地使用仓库外的临时测试 keystore 设置 `RELEASE_KEYSTORE_PATH` / `RELEASE_KEYSTORE_PASSWORD` /
-  `RELEASE_KEY_ALIAS` / `RELEASE_KEY_PASSWORD` 后，`assembleRelease` 成功；
-  `apksigner verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk` 输出：
-  `Verified using v2 scheme: true`、`v3 scheme: true`、`v1 scheme: false`，签名者 1 个。
-  该临时测试 keystore 仅用于本地验证，已被删除，不是发布凭据；真正的发布密钥尚未配置。
-- R8 (`isMinifyEnabled = true`) 与资源收缩 (`isShrinkResources = true`) 生效，构建成功。
-- GitHub Actions 工作流文件已写入仓库，但**尚未在 GitHub 上实际运行**（本轮未授权 push/标签/Release，且未配置 secrets）。
+- 已在仓库外生成并备份正式发布签名 keystore（PKCS12，RSA 4096，alias `classschedule-release`，有效期 10 年）；
+  keystore、密码与 base64 副本只保存在仓库外的所有者目录，未进入 Git。
+  四个 Environment Secrets 已配置到 `release` Environment：
+  `RELEASE_KEYSTORE_BASE64`、`RELEASE_KEYSTORE_PASSWORD`、`RELEASE_KEY_ALIAS`、`RELEASE_KEY_PASSWORD`。
+- 发布流程由附注标签 v1.0.0 触发；`release` Environment 配置了 required reviewer `amicrodust`，
+  API 的 pending deployments 显示 `current_user_can_approve=true`，经人工批准后作业才执行。
+  当前 GitHub 个人账户的私有仓库不支持 required reviewers；经用户明确授权将仓库转为 Public 后配置成功
+  （转公开前已检查全部提交与已跟踪内容：无 AGENTS.md、凭据、签名、本地路径或真实个人数据）。
+- 从 Release 下载的发布 APK：`class-schedule-v1.0.0.apk`，2,260,209 bytes，
+  SHA-256 `f845f2dafbdc9eafe44efb754cba71fdc82855053aee39cc14acf736ec9d9290`；
+  `sha256sum -c SHA256SUMS.txt` → OK；与 GitHub Assets API 的 `sha256:` digest 一致。
+- `apksigner verify --verbose --print-certs`（对下载的 Release 资产）：
+  v2 true、v3 true、v1 false；1 个签名者；证书 SHA-256
+  `5171336cea2727a47be5d8001fe8891c833c4393b56c08449830a2aba9805b73`（与仓库外发布 keystore 指纹一致）。
+- R8 (`isMinifyEnabled = true`) 与资源收缩 (`isShrinkResources = true`) 生效，Release 构建成功。
+- GitHub Actions 实际运行：
+  - PR CI `50235792534`：success（`actions/checkout@v7` 修复 SHA-256 仓库 checkout；移除失效的
+    `android-actions/setup-android@v3`，直接使用 runner 预装 SDK 与 `sdkmanager` 安装 API 36）。
+  - main push CI `50238930607`：success。
+  - Release（标签 v1.0.0）`50240820120`：success（人工批准后执行构建、验签、上传）。
 
 ## 4. Lint 警告评估（0 errors，19 warnings）
 
@@ -132,9 +145,21 @@ Android SDK Platform 36、Build-Tools 36.0.0；
 ## 6. 未验证 / 遗留风险
 
 - 未在实体 Android 16 设备、平板/折叠屏实物或厂商 ROM 上验证；仅有 API 36 模拟器结果。
-- 未在 GitHub Actions 上实际执行 `ci.yml` / `release.yml`；未配置真实签名密钥、未推送、未打标签、未创建 Release。
 - 未做大规模性能基准（100 门课程 / 500 时段的滚动与启动测量）。
 - 未建立完整的 Compose 端到端 UI 测试矩阵（现有 5 个 Compose 测试类、13 个仪器测试 + 手动走查；
   课程/事件表单、通知权限流程的自动化主要依赖领域/导入单元测试与手动验证）。
 - 未验证分屏与折叠屏实物；API 36 模拟器仅覆盖竖屏、横屏与 200% 字体。
-- 发布签名密钥、受保护 Environment、GitHub Release 需仓库所有者配置并授权后完成。
+- 发布后验证为首次全新安装（这是首版，没有旧版本可做升级安装）；未验证从旧版本覆盖升级。
+
+## 7. v1.0.0 发布记录（2026-12-18）
+
+- PR：`feat/v1-implementation` → PR #1 → rebase merge 到 `main`；PR CI 与 main push CI 均成功。
+- 合并提交（`main` 与标签指向）：`dbaa3c44122a92366d0fcd81877c0b2b070ddf778ef5cb4760833ac9fa3c8f69`；
+  附注标签 `v1.0.0`（tag object `baa06402008e3c68fabf6af585d884ebb960a16a91a66538745b4e2792b63c79`）。
+- GitHub Release：https://github.com/amicrodust/Class-Schedule/releases/tag/v1.0.0
+  - 附件：`class-schedule-v1.0.0.apk`（2,260,209 bytes；SHA-256 `f845f2dafbdc9eafe44efb754cba71fdc82855053aee39cc14acf736ec9d9290`）、`SHA256SUMS.txt`（92 bytes）。
+  - 说明：中文变更摘要、安装说明、已知问题，以及工作流追加的 SHA-256 段。
+- 发布后验证：从 Release 下载两个附件 → `sha256sum -c SHA256SUMS.txt` OK →
+  `adb install -r` 到 `ClassSchedule_API_36` → 首次启动显示欢迎向导 → 设置显示「版本 1.0.0」且没有 Debug 示例数据入口 →
+  新增课程 `Release` 保存成功并出现在周课表；`dumpsys package` 显示 `versionName=1.0.0`、`versionCode=1`、无 `INTERNET`。
+- 仓库可见性：按用户在本轮给出的条件与明确授权，扫描全历史确认无敏感内容后由 Private 转为 Public。
