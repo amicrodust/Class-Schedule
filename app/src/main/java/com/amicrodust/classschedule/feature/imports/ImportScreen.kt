@@ -192,7 +192,7 @@ fun ImportRoute(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ImportContent(
+fun ImportContent(
     state: ImportUiState,
     onChooseFile: () -> Unit,
     onExportCsv: () -> Unit,
