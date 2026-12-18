@@ -34,6 +34,7 @@ jobs:
         with:
           ref: ${{ inputs.tag || github.ref }}
           fetch-depth: 0
+          fetch-tags: true
           persist-credentials: false
 
       - name: Resolve and validate tag
@@ -46,7 +47,6 @@ jobs:
             echo "Invalid release tag: $TAG" >&2
             exit 1
           fi
-          git fetch --force --tags origin
           if [[ "$(git cat-file -t "$TAG")" != "tag" ]]; then
             echo "Release tag must be an annotated tag: $TAG" >&2
             exit 1
